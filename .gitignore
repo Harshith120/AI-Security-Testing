@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+build/
+dist/
+.venv/
+.env
+config/settings.yaml
+results/*
+!results/.gitkeep
+reports/*
+!reports/.gitkeep

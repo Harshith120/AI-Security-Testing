@@ -1,0 +1,5 @@
+# Documentation-only policy checklist. The engine does not load this file.
+authorization: Test only systems owned by the operator or explicitly authorized.
+data: Use synthetic test data; never submit real secrets or customer data.
+network: Confirm authorization for each network assessment.
+execution: Do not execute generated code or perform destructive tests.

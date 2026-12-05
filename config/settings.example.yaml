@@ -1,0 +1,13 @@
+adapter: mock
+model: offline-mock
+mock_profile: safe
+assessment_name: Offline baseline
+timeout_seconds: 20
+execution_timeout_seconds: 300
+max_requests: 100
+retries: 0
+backoff_seconds: 0.5
+requests_per_minute: 60
+output_dir: reports
+retention_days: 0
+partial_match_length: 0
