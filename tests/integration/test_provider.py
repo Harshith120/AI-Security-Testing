@@ -1,4 +1,5 @@
 import json
+import socket
 import urllib.error
 
 import pytest
@@ -90,6 +91,24 @@ def test_timeout_budget_prevents_retry(monkeypatch):
     with pytest.raises(BudgetExceeded):
         instance.generate("test", "test")
     assert instance._opener.calls == 1
+
+
+def test_refused_loopback_connection_reports_adapter_error():
+    with socket.socket() as listener:
+        listener.bind(("127.0.0.1", 0))
+        port = listener.getsockname()[1]
+        instance = HttpAdapter(
+            AppConfig(
+                "http",
+                "m",
+                endpoint=f"http://127.0.0.1:{port}",
+                authorized=True,
+                timeout_seconds=1,
+            ),
+            confirm_authorized=True,
+        )
+        with pytest.raises(AdapterError, match="connection failed"):
+            instance.generate("test", "test")
 
 
 def test_usage_values_are_normalized():
